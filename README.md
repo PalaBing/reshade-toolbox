@@ -6,7 +6,7 @@ VintageVelvet 维护的摄影与游戏工具箱，汇集 ReShade 着色器、滤
 
 | 领域 | 当前内容 | 入口 |
 |---|---|---|
-| 着色器 | 全画面构图线、专辑与魔法取景框、自适应版权水印 | [Shaders](Shaders/README.md) |
+| 着色器 | 摄影取景框与构图辅助、自适应版权水印 | [Shaders](Shaders/README.md) |
 | 滤镜预设 | 预设组织与提交说明，尚无独立预设文件 | [Presets](Presets/README.md) |
 | DR 模块 | DLSS 模型与挡位管理、配置保存和手动刷新 | [Modules](Modules/README.md) |
 | 制作资产 | P01—P04 照片模板及制作资源入口 | [assets](assets/README.md) |
@@ -14,8 +14,7 @@ VintageVelvet 维护的摄影与游戏工具箱，汇集 ReShade 着色器、滤
 
 ## 使用工具
 
-- [LandscapeComposition](Shaders/LandscapeComposition/README.md)：为整个画面添加构图辅助线。
-- [FrameTools](Shaders/FrameTools/README.md)：使用 AlbumFrame 制作专辑与拍立得布局，或使用 MagicFrame 制作人物穿框与纯色背景；[裁剪说明](Shaders/FrameTools/docs/Cropping.md)提供成片尺寸和坐标。
+- [FrameTools](Shaders/FrameTools/README.md)：使用 PhotoFrame 选择成片比例、普通或拍立得留边、深度穿框和构图辅助；[裁剪说明](Shaders/FrameTools/docs/Cropping.md)提供成片尺寸和坐标。
 - [CopyrightAdaptive](Shaders/CopyrightAdaptive/README.md)：安装随分辨率缩放的版权水印，使用现有 PNG 素材。
 - [DR-DLSS](Modules/DR-DLSS/README.md)：通过 DR 的本地模块管理加载，安装条件与兼容版本见模块说明。
 

@@ -2,6 +2,11 @@
 
 2026-11-13 以前条目中的文件路径保留发布时的写法，当前路径见[迁移表](STRUCTURE.md#2026-11-13-路径迁移)。各项目的详细验证从[验证索引](VALIDATION.md)进入。
 
+## 2026-11-28 — 摄影取景框
+
+- [PhotoFrame](../Shaders/FrameTools/README.md) 在一个主效果内提供成片比例、普通或拍立得留边、深度穿框和纯色背景，独立的构图辅助提供 12 种网格和两种轮廓。默认使用 16:9 画板并关闭内部留边。普通窗口与拍立得照片分别保存大小，默认值为 80% 和 100%。
+- AlbumFrame、MagicFrame 与 LandscapeComposition 的源码和使用说明已归档。归档源码使用 `.fx.disabled` 扩展名，可从[着色器索引](../Shaders/README.md)查阅。
+
 ## 2026-11-15 — 照片制作案例精简
 
 - PhotoTemplateStudies 以 README 汇总四个独立案例及技术入口，移除合集首页、重复目录 JSON、首页截图和整包哈希清单。

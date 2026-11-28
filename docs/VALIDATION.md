@@ -5,7 +5,7 @@
 | 项目 | 验证记录 |
 |---|---|
 | LandscapeComposition | [编译、源码与截图注解记录](../Shaders/LandscapeComposition/docs/VALIDATION.md) |
-| FrameTools | [AlbumFrame 与 MagicFrame 验证记录](../Shaders/FrameTools/docs/VALIDATION.md) |
+| FrameTools | [PhotoFrame 与旧版取景框验证记录](../Shaders/FrameTools/docs/VALIDATION.md) |
 | CopyrightAdaptive | [编译、样式、脚本与安装包验证记录](../Shaders/CopyrightAdaptive/docs/VALIDATION.md) |
 | DR-DLSS | [模块构建、隔离测试与游戏反馈](../Modules/DR-DLSS/docs/VALIDATION.md) |
 

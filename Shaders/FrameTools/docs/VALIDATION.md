@@ -2,7 +2,7 @@
 
 历史记录保留当时的日期、输入哈希与路径；2026-11-13 按项目从仓库公共验证文档迁入。旧路径对应当时的源码布局，当前操作入口见项目说明。后续修改另增日期条目。
 
-使用入口：[项目说明](../README.md)。
+使用入口：[项目说明](../README.md)。旧版 [AlbumFrame 源码](../archive/AlbumFrame.fx.disabled)与 [MagicFrame 源码](../archive/MagicFrame.fx.disabled)已归档。复现时先将副本恢复为记录中的原文件名，再按相应版本的输入哈希和命令核对。
 
 ## AlbumFrame 0.1 — 2026-09-28
 
@@ -66,3 +66,26 @@
 - `OutsideColor` 默认值由 `(0, 0, 0)` 改为 `(0.18, 0.18, 0.18)`，与 MagicFrame 一致；同时更新该控件提示。矩形计算和绘制代码未修改，已有预设中的颜色不自动覆盖。
 - 使用同一普通 ReShade FX 编译器与标准 include，DXBC SM5、`__RENDERER__=0xb000`、保留运行时 uniform；2560 × 1440 的 `F__PostProcessVS`、`F__AlbumFrame__DrawFrame`、`F__AlbumFrame__DrawGuides` 三个入口均退出码 0，无错误或警告，均生成非空字节码。
 - 最终源码与原样复制输入 SHA-256：`F1C76F6B610BA08E234732B0B1FB3CE09CBB73AC3F77B4BA4145ADE2DF4EDBFE`。
+
+## PhotoFrame 统一取景器 — 2026-11-28
+
+- 编译输入 `PhotoFrame.fx` 的 SHA-256 为 `2A6F4F725C6254DDB3C693C8D3D1CFD4181B8B4A8A8CFA451BBD1392B407B8D3`。编译器使用普通 `reshadefx_cli.exe`，版本为 ReShade 6.8.0 Testing Initiative build。编译器和标准 `ReShade.fxh` 的 SHA-256 均与 [LandscapeComposition 工具记录](../../LandscapeComposition/docs/VALIDATION.md#工具与来源)一致。
+- 按[同一 DXBC 复现命令](../../LandscapeComposition/docs/VALIDATION.md#复现命令)将输入替换为 `PhotoFrame.fx`。使用 DXBC SM5、`__RENDERER__=0xb000`，保留运行时 uniform。在 2560 × 1440 和 1080 × 1920 各编译 `F__PostProcessVS`、`F__PhotoFrame__DrawFrame`、`F__PhotoFrame__DrawGuides`。六次编译均无诊断，各分辨率生成的字节码分别为 18,656、64,384 和 286,484 字节。在 2560 × 1440 下使用 `--hlsl` 成功生成 63,004 字节 HLSL。
+- 在 Windows D3D11 WARP（Feature Level 11.0）上执行三份着色器各自的 DXBC。测试输入为 96 × 64 的 RGBA8 颜色渐变，以及左半为远景、右半为近景的深度纹理。逐像素比较统一入口与对应旧入口的单个 pass 输出，另按近景区域计算拍立得穿框的期望颜色，共 31 组整图比较通过。
+
+| 比较内容 | 条件及结果 |
+|---|---|
+| AlbumFrame 成片 | 满版、自定义宽高且偏移、88:107 标准拍立得、9:16 画板中缩小且偏移的拍立得，共 4 组。关闭穿框并保留原景时，与 AlbumFrame 输出一致。 |
+| MagicFrame 成片和预览 | 原场景和纯色背景，各配合开启或关闭穿框，并切换正常画面、前景选区和深度预览，共 12 组，输出均与 MagicFrame 一致。 |
+| 构图辅助 | 四等分至 Railman Ratio 的 10 种网格逐项与 AlbumFrame 比较。中心线、三等分、窗口轮廓和画板轮廓采用统一入口半线宽 0.5 像素、MagicFrame 总线宽 1 像素，4 种输出逐项吻合。 |
+| 拍立得与穿框组合 | 在 88:107 画板上以 100% 拍立得窗口、黑色留边为基准打开穿框，近景一侧的留边准确恢复 583 个场景像素，其余像素与基准一致。 |
+
+源码中只有独立的 `PhotoFrame_Guides` 标记为 `enabled_in_screenshot = false`。上述渲染比较使用固定输入纹理，可重复观察像素结果。
+
+## PhotoFrame 普通窗口与拍立得大小独立调节 — 2026-11-28
+
+编译输入 `PhotoFrame.fx` 的 SHA-256 为 `7429B0BD8801E27BE35C11E43A5B485C572F2CCF12C02CE475ACA3EE8A6C9631`。沿用上一条记录的编译器、标准 include、命令和入口。在 2560 × 1440 与 1080 × 1920 均通过三个 DXBC SM5 入口编译，无诊断。各分辨率的顶点、成片和构图字节码分别为 18,656、64,452 和 286,552 字节；2560 × 1440 的 FX 前端生成了 63,047 字节 HLSL。
+
+使用与上一条记录相同的 96 × 64 合成颜色与深度输入，在 D3D11 WARP 上执行新旧两版 PhotoFrame。读取实际绘制的像素边界时关闭穿框，使留边完整可见。默认 9:16 画板上，普通窗口默认 80% 时为 29 × 51 像素，切换拍立得后默认 100% 的成像区为 32 × 32 像素。换成 88:107 画板后，标准成像区为 47 × 47 像素。
+
+22 组逐像素整图比较通过。覆盖出厂默认成片、普通固定比例缩放、普通自定义宽高、旧拍立得设置迁移和[拍立得穿框示例](../examples/PhotoFrame-Polaroid-PopOut.ini)。对普通窗口和拍立得分别设置 40%、67.5%、100%，核对另一布局的缩放数值不会改变当前成片或窗口轮廓。把旧版拍立得的 `WindowScale` 值移至 `PolaroidScale` 后，三个尺寸的成片与轮廓均与旧版一致。

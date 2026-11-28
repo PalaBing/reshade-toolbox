@@ -6,7 +6,7 @@ ReShade Toolbox 使用一个 Git 仓库汇总多个内容项目。每个项目�
 
 | 目录 | 职责 |
 |---|---|
-| `Shaders/` | ReShade 着色器开发，按功能分为 LandscapeComposition、FrameTools、CopyrightAdaptive |
+| `Shaders/` | ReShade 着色器开发，由 FrameTools 和 CopyrightAdaptive 提供当前效果，LandscapeComposition 保留历史归档 |
 | `Presets/` | 可分享的滤镜预设，按风格或用途建立系列 |
 | `Modules/` | DR 本地模块，每个模块独立维护依赖、构建和验证 |
 | `assets/templates/` | 可继续编辑的共用或独立制作模板，当前收录 PhotoTemplateStudies |
@@ -34,12 +34,12 @@ ReShade Toolbox 使用一个 Git 仓库汇总多个内容项目。每个项目�
 
 | 原位置 | 当前位置 |
 |---|---|
-| `Shaders/LandscapeComposition.fx` | [LandscapeComposition/LandscapeComposition.fx](../Shaders/LandscapeComposition/LandscapeComposition.fx) |
-| `Shaders/AlbumFrame.fx`、`Shaders/MagicFrame.fx` | [FrameTools](../Shaders/FrameTools/README.md) |
+| `Shaders/LandscapeComposition.fx` | [LandscapeComposition 归档](../Shaders/LandscapeComposition/README.md) |
+| `Shaders/AlbumFrame.fx`、`Shaders/MagicFrame.fx` | [FrameTools 归档](../Shaders/FrameTools/archive/) |
 | `Shaders/CopyrightAdaptive.fx` 与 `Shaders/CopyrightAdaptive/*.fxh` | [CopyrightAdaptive](../Shaders/CopyrightAdaptive/README.md)，主 FX 与其 `CopyrightAdaptive/` 样式目录相邻 |
 | `tools/*CopyrightAdaptive*.ps1` | [CopyrightAdaptive/scripts](../Shaders/CopyrightAdaptive/scripts/) |
 | `docs/LandscapeComposition.md` | [LandscapeComposition/README.md](../Shaders/LandscapeComposition/README.md) |
-| `docs/AlbumFrame.md`、`MagicFrame.md`、`Cropping.md`、`FrameToolsRequirements.md` | [FrameTools/docs](../Shaders/FrameTools/docs/) |
+| `docs/AlbumFrame.md`、`MagicFrame.md`、`Cropping.md`、`FrameToolsRequirements.md` | [旧取景框指南](../Shaders/FrameTools/archive/)与[现行裁剪及扩展说明](../Shaders/FrameTools/docs/) |
 | `docs/CopyrightAdaptive.md`、`CopyrightAdaptive-Technical.md` | [水印使用说明](../Shaders/CopyrightAdaptive/README.md)、[技术说明](../Shaders/CopyrightAdaptive/docs/TECHNICAL.md) |
 | `docs/VALIDATION.md` 中各着色器记录 | [各项目验证记录](VALIDATION.md) |
 | `docs/THIRD_PARTY_NOTICES.md` 中各项目来源正文 | [各项目来源记录](THIRD_PARTY_NOTICES.md) |

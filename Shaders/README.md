@@ -4,8 +4,7 @@
 
 | 项目 | 源码 | 用途 |
 |---|---|---|
-| [LandscapeComposition](LandscapeComposition/README.md) | [LandscapeComposition.fx](LandscapeComposition/LandscapeComposition.fx) | 全画面构图辅助线 |
-| [FrameTools](FrameTools/README.md) | [AlbumFrame.fx](FrameTools/AlbumFrame.fx)、[MagicFrame.fx](FrameTools/MagicFrame.fx) | 专辑与拍立得布局、深度穿框和纯色人物背景 |
+| [FrameTools](FrameTools/README.md) | [PhotoFrame.fx](FrameTools/PhotoFrame.fx) | 设置成片比例、普通或拍立得留边、深度穿框，也可独立使用全屏构图线 |
 | [CopyrightAdaptive](CopyrightAdaptive/README.md) | [CopyrightAdaptive.fx](CopyrightAdaptive/CopyrightAdaptive.fx) | 随分辨率缩放的版权标志 |
 
 ## 安装与效果顺序
@@ -14,9 +13,9 @@
 2. 确保搜索路径中有标准 `ReShade.fxh` 以及项目要求的其他依赖，再在游戏内重新加载效果。
 3. 按项目说明启用效果并调整参数，构图辅助和边框通常放在效果顺序末尾。
 
-LandscapeComposition 适合全屏构图。封面画板或内部照片窗口的构图使用 AlbumFrame 自带的 `AlbumFrame_Guides`，排在 AlbumFrame 遮罩之后。
+拍摄封面、拍立得或穿框人像时，在调色和景深之后启用 PhotoFrame。需要画板或窗口网格时再启用 `PhotoFrame_Guides`，拍后按[裁剪说明](FrameTools/docs/Cropping.md)保留整块画板。只想在原画面上叠加全屏网格时，可单独启用构图辅助，详见[全屏构图设置](FrameTools/README.md#单独使用全屏构图线)。
 
-MagicFrame 默认 9:16 竖版画板，让近景人物越过内部窗口覆盖留边。排序为调色、景深 → MagicFrame → MagicFrame_Guides；使用时关闭 AlbumFrame 和旧 MagicBorder 的遮罩，避免先盖掉人物颜色。拍后按[裁剪说明](FrameTools/docs/Cropping.md)保留整块画板。
+旧版 [LandscapeComposition](LandscapeComposition/README.md)、AlbumFrame 和 MagicFrame 已归档。原有预设的恢复方法见对应归档说明和[取景工具的旧预设说明](FrameTools/README.md#旧预设)。
 
 CopyrightAdaptive 通常在调色完成后放到效果顺序末尾。它从相邻目录读取样式表，并复用现有纹理搜索目录中的 PNG。
 
