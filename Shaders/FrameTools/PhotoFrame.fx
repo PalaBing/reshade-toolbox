@@ -111,7 +111,7 @@ namespace PhotoFrame
 uniform int CanvasRatio <
     ui_type = "combo";
     ui_label = "画板比例";
-    ui_tooltip = "默认 9:16 竖幅画板。拍立得留白可在内部留边中选择。";
+    ui_tooltip = "默认 16:9 横幅画板。拍立得留白可在内部留边中选择。";
     ui_items = "1:1\0"
                "4:3\0"
                "3:4\0"
@@ -121,7 +121,7 @@ uniform int CanvasRatio <
                "经典拍立得（88:107）\0"
                "2:3\0";
     ui_category = "1. 成片画板";
-> = 4;
+> = 3;
 
 uniform float2 CustomCanvasRatio <
     ui_type = "drag";
@@ -142,7 +142,7 @@ uniform bool EnableInnerBorder <
     ui_label = "启用内部留边";
     ui_tooltip = "关闭后内部窗口铺满画板；纯色背景仍可使用。";
     ui_category = "2. 内部留边";
-> = true;
+> = false;
 
 uniform int InnerLayout <
     ui_type = "combo";
@@ -757,7 +757,7 @@ float4 DrawGuides(float4 pos : SV_Position, float2 texCoord : TEXCOORD) : SV_Tar
 technique PhotoFrame
 <
     ui_label = "Photo Frame - 摄影取景框";
-    ui_tooltip = "默认使用 9:16 竖幅画板、80% 窗口和深度穿框。放在调色、景深之后，按人物位置调整窗口深度。";
+    ui_tooltip = "默认使用 16:9 满版画板。放在调色、景深之后；需要边框时开启内部留边。";
 >
 {
     pass
