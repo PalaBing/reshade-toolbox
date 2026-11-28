@@ -1,20 +1,24 @@
-# 横屏构图：LandscapeComposition
+# LandscapeComposition 横屏构图（已归档）
 
-[`LandscapeComposition.fx`](LandscapeComposition.fx) 从 AuroraShade 着色器包中的 `GS/VerticalPreviewer.fx` 0.3 提取构图功能，使用 ReShade FX。保留原来的构图几何和中文选项，直接在原画面上绘制辅助线。默认三等分、纯黑、100% 不透明度，半线宽为 1.00 像素。
+[PhotoFrame](../FrameTools/README.md) 提供原有 12 种构图线，也能按成片画板或内部窗口构图。独立版 LandscapeComposition 的[原始源码](archive/LandscapeComposition.fx.disabled)以 `.fx.disabled` 扩展名归档，ReShade 递归搜索 `.fx` 时会跳过它。
 
-支持中心线、三等分、四等分、五等分、黄金比例（1.618）、白银比例（沿用原文件名称及 √2 定义）、对角线 1、对角线 2、黄金分割网格、半剖网格、Harmonic Armature、Railman Ratio；下拉菜单每次选择一种，也可选择“关”。黄金比例与黄金分割网格是两个不同的原有模式。
+## 用 PhotoFrame 在全屏画面上构图
 
-## 安装与使用
+1. 安装 [PhotoFrame.fx](../FrameTools/PhotoFrame.fx)，重新加载 ReShade，单独启用 `PhotoFrame_Guides` 并排在调色效果之后。这样可以在整个游戏画面上叠加构图线。
+2. 将“画板比例”设为游戏渲染画面的宽高比，“构图参考区域”选“整个画板”。例如 2560 × 1440 选 16:9；3440 × 1440 选“自定义”并输入 21.5 和 9。画板会铺满屏幕，改变渲染宽高比时也要相应调整画板。
+3. 在“构图线”中选择模式。PhotoFrame 默认使用白色、70% 不透明度、半线宽 0.5 像素；要沿用旧版风格，选纯黑、100% 不透明度、半线宽 1 像素。中心线与三等分线在 PhotoFrame 中按半开像素区间绘制，落在边界的像素可能与旧版相差一行或一列。
+4. ReShade 5.2 及更新版本自身截图会隐藏 `PhotoFrame_Guides`。需要记录可见辅助线时，可以在显示辅助线的状态下使用游戏或系统截图。旧预设若依赖 ReShade 自身截图保留构图线，可恢复下文的归档版并使用 `LandscapeComposition_Capture`。
 
-1. 将本目录中的 `LandscapeComposition.fx` 复制到 ReShade 的着色器搜索目录，例如 `reshade-shaders/Shaders/`。仓库中的完整路径为 `Shaders/LandscapeComposition/LandscapeComposition.fx`。
-2. 确保该搜索路径能找到标准 `ReShade.fxh`。此效果无需额外纹理或深度缓冲。
-3. 在 ReShade 面板点击重新加载，搜索 `LandscapeComposition` 或“横屏构图”。
-4. 只启用以下两个效果中的一个，并放到效果顺序末尾：
-   - **横屏构图 - ReShade 截图不显示**：构图时看得见，ReShade 自身截图时排除本效果；要求 ReShade 5.2 或更新版本支持 `enabled_in_screenshot`。游戏截图、系统截图和录屏不受此设置控制。
-   - **横屏构图 - 截图可见**：将构图线保留在输出画面中，便于检查或分享构图。
-5. 在“构图线”下拉菜单选模式；颜色的 A 通道控制不透明度。可右键效果设置快捷键。
+## 恢复历史预设
 
-不要同时启用上述两个效果，否则会重复叠加构图线，并影响截图隐藏的预期结果。
+将[归档源码](archive/LandscapeComposition.fx.disabled)复制到 ReShade 着色器搜索目录，把副本命名为 `LandscapeComposition.fx`。确保搜索路径能找到标准 `ReShade.fxh`，重新加载后使用原预设。独立版无需额外纹理或场景深度。
+
+原版从 AuroraShade 的 `GS/VerticalPreviewer.fx` 0.3 提取构图功能。它在渲染缓冲的完整宽高范围内叠加辅助线，默认三等分、纯黑、100% 不透明度、半线宽 1 像素。原先的两个效果应二选一，并放在效果顺序末尾。
+
+- `LandscapeComposition_ScreenOnly`（横屏构图 - ReShade 截图不显示）在构图时显示辅助线，ReShade 5.2 及更新版本自身截图会隐藏辅助线。
+- `LandscapeComposition_Capture`（横屏构图 - 截图可见）会把辅助线保留在 ReShade 自身截图中。
+
+构图模式包括中心线、三等分、四等分、五等分、黄金比例（1.618）、白银比例（沿用原名与 √2 定义）、对角线 1 和 2、黄金分割网格、半剖网格、Harmonic Armature、Railman Ratio。一次选择一种。黄金比例和黄金分割网格可分别选用。
 
 ## 线宽与画幅
 
@@ -28,6 +32,6 @@
 - 每个效果执行一次全屏绘制，无需中间渲染纹理。
 - 参数与辅助函数放入 `LandscapeComposition` 命名空间。
 - 版本记录见 [CHANGELOG.md](../../docs/CHANGELOG.md)；来源与许可见 [references/SOURCES.md](references/SOURCES.md)；验证记录见 [docs/VALIDATION.md](docs/VALIDATION.md)。
-- 本目录保存着色器及其使用、来源和验证说明；预设目录及提交要求见 [Presets/README.md](../../Presets/README.md)。
+- 预设目录及提交要求见 [Presets/README.md](../../Presets/README.md)。
 
 官方参考：[ReShade FX 语法](https://github.com/crosire/reshade-shaders/blob/slim/REFERENCE.md)、[ReShade 5.2 截图排除功能](https://www.reshade.me/releases/8046-5-2)。

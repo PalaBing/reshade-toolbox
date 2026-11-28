@@ -1,5 +1,6 @@
 * text=auto
 *.fx text eol=lf
+*.fx.disabled text eol=lf
 *.fxh text eol=lf
 *.md text eol=lf
 

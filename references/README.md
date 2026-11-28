@@ -5,7 +5,7 @@
 | 项目 | 参考入口 | 内容 |
 |---|---|---|
 | LandscapeComposition | [来源与许可](../Shaders/LandscapeComposition/references/SOURCES.md) | VerticalPreviewer、Daodan Composition、固定来源与许可正文 |
-| FrameTools | [来源与实现关系](../Shaders/FrameTools/references/SOURCES.md) | AlbumFrame 的构图来源、两款取景工具的关系 |
+| FrameTools | [来源与实现关系](../Shaders/FrameTools/references/SOURCES.md) | PhotoFrame 与已归档取景框的构图来源和实现关系 |
 | CopyrightAdaptive | [来源与许可](../Shaders/CopyrightAdaptive/references/SOURCES.md) | 原 Copyright 效果、样式头文件和分发范围 |
 | DR-DLSS | [上游与适配基线](../Modules/DR-DLSS/references/UPSTREAM.md)、[来源与许可](../Modules/DR-DLSS/references/PROVENANCE.md) | DR、Dalamud、OmenTools、OptiScaler 与自定义桥接 |
 
